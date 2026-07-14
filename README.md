@@ -1,6 +1,6 @@
 # agentic-tool-loop
 
-[![CI](https://github.com/tripl3tr3s/agentic-tool-loop/actions/orkflows/ci.yml/badge.svg)](https://github.com/tripl3tr3s/agentic-tool-loop/actions/workflows/ci.yml)
+[![CI](https://github.com/tripl3tr3s/agentic-tool-loop/actions/workflows/ci.yml/badge.svg)](https://github.com/tripl3tr3s/agentic-tool-loop/actions/workflows/ci.yml)
 ![coverage](https://img.shields.io/badge/coverage-%E2%89%A590%25-brightgreen)
 ![types](https://img.shields.io/badge/types-included-blue)
 
@@ -40,11 +40,23 @@ const result = await runAgentLoop({
   system: 'You are a helpful assistant.',
   messages: [{ role: 'user', content: 'What is (2 + 3) x 4?' }],
   tools: [
-    { name: 'add', description: 'Add x and y', input_schema: { type: 'object', properties: {} } },
+    {
+      name: 'add',
+      description: 'Add x and y',
+      input_schema: {
+        type: 'object',
+        properties: { x: { type: 'number' }, y: { type: 'number' } },
+        required: ['x', 'y'],
+      },
+    },
     {
       name: 'multiply',
       description: 'Multiply x and y',
-      input_schema: { type: 'object', properties: {} },
+      input_schema: {
+        type: 'object',
+        properties: { x: { type: 'number' }, y: { type: 'number' } },
+        required: ['x', 'y'],
+      },
     },
   ],
   // The one seam you own: run the tool, report the outcome.
@@ -145,11 +157,6 @@ pnpm run test         # vitest
 pnpm run test:coverage
 pnpm run lint
 ```
-
-## Read the write-up
-
-The design rationale behind this loop - and the one detail everyone forgets (the orphan
-`tool_result`) - is written up here: **[LinkedIn article link TBD](#)**.
 
 ## License
 
